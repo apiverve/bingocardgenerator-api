@@ -56,7 +56,7 @@ class PremiumInfo {
 /// Response data for the Bingo Card Generator API.
 
 class BingocardgeneratorData {
-  List<BingocardgeneratorDataCardItem>? card;
+  List<List<dynamic>>? card;
   String? html;
   num? size;
   bool? freeSpace;
@@ -75,37 +75,13 @@ class BingocardgeneratorData {
   });
 
   factory BingocardgeneratorData.fromJson(Map<String, dynamic> json) => BingocardgeneratorData(
-      card: (json['card'] as List?)?.map((e) => BingocardgeneratorDataCardItem.fromJson(e)).toList(),
+      card: json['card'] == null ? null : (json['card'] as List).map((e0) => (e0 as List).toList()).toList(),
       html: json['html'],
       size: json['size'],
       freeSpace: json['freeSpace'],
       totalCells: json['totalCells'],
       winningPatterns: (json['winningPatterns'] as List?)?.cast<String>(),
       image: json['image'] != null ? BingocardgeneratorDataImage.fromJson(json['image']) : null,
-    );
-}
-
-class BingocardgeneratorDataCardItem {
-  num? 0;
-  num? 1;
-  num? 2;
-  num? 3;
-  num? 4;
-
-  BingocardgeneratorDataCardItem({
-    this.0,
-    this.1,
-    this.2,
-    this.3,
-    this.4,
-  });
-
-  factory BingocardgeneratorDataCardItem.fromJson(Map<String, dynamic> json) => BingocardgeneratorDataCardItem(
-      0: json['0'],
-      1: json['1'],
-      2: json['2'],
-      3: json['3'],
-      4: json['4'],
     );
 }
 
